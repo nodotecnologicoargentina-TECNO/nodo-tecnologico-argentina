@@ -1,0 +1,136 @@
+{
+  "edicion": 1,
+  "titulo_edicion": "Edición Semanal #01 · Ciencia y Tecnología",
+  "fecha": "2026-12-27",
+  "editor": "@jonasgarciaredondo",
+  "instagram": "https://www.instagram.com/nodotech.ar/",
+  "dominio": "nodotecnologicoargentina.com.ar",
+  "articulos": [
+    {
+      "id": "ed-ia-01",
+      "categoria": "Inteligencia Artificial",
+      "destacado": true,
+      "titulo": "IA aplicada en el día a día: cómo pasar del entusiasmo a los procesos reales",
+      "bajada": "Una hoja de ruta práctica para incorporar asistentes y automatizaciones con criterio, midiendo ahorro de tiempo y calidad en equipos y proyectos personales.",
+      "fecha": "27 dic 2026",
+      "lectura": "4 min",
+      "autor": "Redacción Nodo · @nodotech.ar",
+      "imagen": "./assets/hero.jpg",
+      "puntos_clave": [
+        "Empezá por tareas repetitivas de bajo riesgo antes de automatizar decisiones críticas.",
+        "Documentá tus prompts y plantillas como si fueran procedimientos internos.",
+        "Revisá siempre los resultados: la IA acelera el borrador, el criterio humano define la entrega."
+      ],
+      "contenido": [
+        "La conversación sobre inteligencia artificial suele oscilar entre titulares grandilocuentes y desconfianza. Sin embargo, para quienes estudian, emprenden o trabajan en tecnología en Argentina, el valor real aparece en los flujos cotidianos: resumir documentación técnica, estructurar datos desordenados, prototipar código o preparar clases.",
+        "El primer paso consiste en mapear qué tareas consumen más tiempo operativo semanalmente y admiten una revisión rápida. Ejemplos concretos incluyen clasificar consultas, transformar notas en checklists, generar pruebas unitarias base o comparar alternativas técnicas.",
+        "El segundo paso es construir un ciclo de verificación. Definir criterios claros de calidad —exactitud de fuentes, privacidad de los datos que se comparten y tono adecuado— evita errores costosos y convierte a la herramienta en un copiloto confiable."
+      ]
+    },
+    {
+      "id": "ed-edu-01",
+      "categoria": "Educación Tecnológica",
+      "destacado": false,
+      "titulo": "Alfabetización digital activa: aprender tecnología creando proyectos propios",
+      "bajada": "Por qué combinar fundamentos teóricos con pequeños prototipos reales mejora la retención y motiva a estudiantes y docentes.",
+      "fecha": "27 dic 2026",
+      "lectura": "3 min",
+      "autor": "Redacción Nodo · @nodotech.ar",
+      "imagen": "./assets/lab-software.jpg",
+      "puntos_clave": [
+        "Un proyecto pequeño terminado vale más que diez tutoriales sin finalizar.",
+        "Documentar lo aprendido en público consolida el conocimiento técnico.",
+        "Las comunidades locales aceleran la resolución de bloqueos."
+      ],
+      "contenido": [
+        "Aprender tecnología no se limita a consumir videos o memorizar definiciones. Cuando una persona construye una solución concreta —una página simple, una planilla automatizada o una guía interactiva— aparecen preguntas reales que obligan a comprender cómo funciona cada pieza.",
+        "Para quienes recién empiezan, la estrategia más efectiva es elegir un alcance pequeño que pueda completarse en una semana. Al cerrar el ciclo, se puede iterar agregando una mejora a la vez.",
+        "Desde Nodo Tecnológico Argentina impulsamos este enfoque práctico en todas nuestras publicaciones, buscando que cada concepto complejo se traduzca en pasos claros y aplicables."
+      ]
+    },
+    {
+      "id": "ed-prog-01",
+      "categoria": "Programación",
+      "destacado": false,
+      "titulo": "Separar diseño y datos: la base de un sitio web profesional y fácil de mantener",
+      "bajada": "Cómo usar archivos JSON estructurados permite actualizar contenidos semanalmente sin volver a escribir HTML ni romper el diseño.",
+      "fecha": "27 dic 2026",
+      "lectura": "4 min",
+      "autor": "Redacción Nodo · @nodotech.ar",
+      "imagen": "./assets/lab-software.jpg",
+      "puntos_clave": [
+        "Un archivo JSON limpio actúa como base de datos liviana para sitios estáticos.",
+        "Combinarlo con GitHub Actions automatiza las actualizaciones periódicas.",
+        "El historial de commits funciona como respaldo gratuito de cada edición."
+      ],
+      "contenido": [
+        "Uno de los errores más frecuentes al armar un primer sitio web es incrustar todos los textos y noticias directamente dentro del archivo HTML. A medida que el proyecto crece, actualizar una sola nota obliga a buscar entre cientos de líneas de código.",
+        "Al separar el contenido en un archivo data/edicion.json, la interfaz solo se encarga de leer la estructura y renderizar tarjetas, filtros y lectores de artículos de manera automática.",
+        "Este mismo portal está construido con esa arquitectura: cuando se actualiza el JSON de la edición semanal, toda la portada y las secciones se renuevan al instante."
+      ]
+    },
+    {
+      "id": "ed-datos-01",
+      "categoria": "Análisis de Datos",
+      "destacado": false,
+      "titulo": "De la planilla al indicador útil: tres preguntas antes de armar un tablero",
+      "bajada": "Visualizar menos métricas, pero mejor elegidas, marca la diferencia entre un gráfico decorativo y una herramienta de decisión.",
+      "fecha": "27 dic 2026",
+      "lectura": "3 min",
+      "autor": "Redacción Nodo · @nodotech.ar",
+      "imagen": "./assets/lab-software.jpg",
+      "puntos_clave": [
+        "Definí qué decisión concreta vas a tomar con cada indicador.",
+        "Validá la calidad y el origen de los datos antes de graficar.",
+        "Priorizá tendencias en el tiempo por encima de números aislados."
+      ],
+      "contenido": [
+        "Muchas veces se confunde analizar datos con llenar una pantalla de gráficos coloridos. Un buen análisis empieza mucho antes de abrir Python, SQL o una herramienta de visualización: empieza con una pregunta precisa.",
+        "Antes de construir un reporte, conviene responder tres preguntas clave: qué problema buscamos entender, con qué frecuencia se actualiza la fuente y qué acción cambiaría si el número sube o baja.",
+        "Cuando cada métrica responde a un objetivo concreto, los equipos leen el tablero en segundos y toman mejores decisiones sin sobrecarga de información."
+      ]
+    },
+    {
+      "id": "ed-ciber-01",
+      "categoria": "Ciberseguridad",
+      "destacado": false,
+      "titulo": "Checklist esencial de seguridad digital para cuentas personales y proyectos web",
+      "bajada": "Medidas simples de alto impacto para proteger tus redes, tu dominio y tus repositorios frente a phishing y accesos no autorizados.",
+      "fecha": "27 dic 2026",
+      "lectura": "4 min",
+      "autor": "Redacción Nodo · @nodotech.ar",
+      "imagen": "./assets/lab-robotica.jpg",
+      "puntos_clave": [
+        "Activá autenticación en dos pasos (2FA) con app autenticadora en correo, Instagram y GitHub.",
+        "Usá contraseñas únicas por servicio mediante un gestor de claves.",
+        "Nunca subas tokens ni claves privadas directamente al código público."
+      ],
+      "contenido": [
+        "La mayoría de los incidentes de seguridad no nacen de ataques sofisticados, sino de contraseñas reutilizadas, enlaces engañosos de phishing o claves expuestas por descuido en un repositorio.",
+        "Si vas a gestionar un dominio propio y automatizaciones en GitHub, el correo principal y la cuenta del repositorio deben contar con doble factor de autenticación y códigos de recuperación guardados fuera de línea.",
+        "Al configurar scripts automáticos, todas las credenciales deben almacenarse exclusivamente en GitHub Secrets y nunca escribirse en archivos de código."
+      ]
+    },
+    {
+      "id": "ed-not-01",
+      "categoria": "Noticias",
+      "destacado": false,
+      "titulo": "Nodo Tecnológico Argentina migra a su nuevo diario digital semanal",
+      "bajada": "El proyecto deja atrás el formato de blog tradicional para ofrecer una plataforma propia, rápida y preparada para actualizaciones semanales.",
+      "fecha": "27 dic 2026",
+      "lectura": "2 min",
+      "autor": "Redacción Nodo · @nodotech.ar",
+      "imagen": "./assets/lab-robotica.jpg",
+      "puntos_clave": [
+        "Reemplaza el antiguo blog por una plataforma web moderna en nodotecnologicoargentina.com.ar.",
+        "Organizada en las 6 categorías oficiales de @nodotech.ar.",
+        "Lista para recibir ediciones semanales automáticas mediante GitHub Actions."
+      ],
+      "contenido": [
+        "Con el objetivo de brindar una mejor experiencia de lectura y centralizar todo el contenido de ciencia y tecnología, Nodo Tecnológico Argentina inicia esta nueva etapa con formato de diario digital.",
+        "Cada edición semanal reunirá artículos, recursos prácticos y novedades en Educación Tecnológica, Inteligencia Artificial, Programación, Análisis de Datos, Ciberseguridad y Noticias.",
+        "Además, el sitio está conectado directamente con la comunidad en Instagram (@nodotech.ar) para seguir el día a día y proponer nuevos temas."
+      ]
+    }
+  ]
+}

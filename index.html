@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nodo Tecnológico Argentina | Diario Digital de Ciencia y Tecnología</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#070b14',
+              900: '#0b1120',
+              800: '#131d35',
+            },
+            celeste: {
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .glass-nav {
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-enter {
+      animation: toastSlide 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden">
+
+  <!-- Masthead Navbar -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#portada" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-celeste-400 to-celeste-600 flex items-center justify-center shadow-lg shadow-celeste-500/25">
+          <svg viewBox="0 0 24 24" class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" />
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <span class="block text-sm font-bold text-white tracking-tight group-hover:text-celeste-400 transition-colors">Nodo Tecnológico</span>
+          <span class="block text-[10px] font-medium uppercase tracking-[0.18em] text-celeste-400">Diario Digital · Argentina</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300" aria-label="Navegación principal">
+        <a href="#portada" class="hover:text-white transition-colors whitespace-nowrap">Portada</a>
+        <a href="#secciones" class="hover:text-white transition-colors whitespace-nowrap">Secciones</a>
+        <a href="#contacto" class="hover:text-white transition-colors whitespace-nowrap">Contacto</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="https://www.instagram.com/nodotech.ar/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">
+          <i data-lucide="instagram" class="w-4 h-4"></i>
+          <span>@nodotech.ar</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors" aria-label="Abrir menú" aria-expanded="false">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-navy-900 px-4 py-3 space-y-1">
+      <a href="#portada" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/10">Portada</a>
+      <a href="#secciones" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/10">Secciones</a>
+      <a href="#contacto" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-semibold text-celeste-400 hover:bg-white/10">Contacto</a>
+      <a href="https://www.instagram.com/nodotech.ar/" target="_blank" rel="noopener noreferrer" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-white/10">Instagram @nodotech.ar</a>
+    </div>
+  </header>
+
+  <!-- Sub-masthead Edition Bar -->
+  <div class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <span class="inline-flex items-center gap-1.5 font-semibold text-navy-900">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="edition-badge">Edición Semanal #01</span>
+        </span>
+        <span class="text-slate-300">|</span>
+        <span id="edition-date">27 dic 2026</span>
+        <span class="hidden sm:inline text-slate-300">|</span>
+        <span class="hidden sm:inline">Ciencia y tecnología · @jonasgarciaredondo</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="font-medium text-slate-500 hidden sm:inline">nodotecnologicoargentina.com.ar</span>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Portada / Lead Story -->
+    <section id="portada" class="bg-white border-b border-slate-200 py-8 sm:py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="featured-story" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Secciones / 6 Categories Digital Newspaper Feed -->
+    <section id="secciones" class="py-12 sm:py-16 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-widest text-celeste-600">Secciones de la semana</span>
+            <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-navy-900">
+              Todas las categorías de @nodotech.ar
+            </h2>
+          </div>
+          <div class="relative w-full lg:w-72">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              id="article-search"
+              type="search"
+              placeholder="Buscar nota, tema o palabra..."
+              class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-celeste-500 focus:border-celeste-500"
+            />
+          </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div id="category-tabs" class="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Filtrar por categoría">
+          <button type="button" data-cat="Todas" class="cat-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy-900 text-white transition-colors">Todas</button>
+          <button type="button" data-cat="Educación Tecnológica" class="cat-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors">Educación Tecnológica</button>
+          <button type="button" data-cat="Inteligencia Artificial" class="cat-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors">Inteligencia Artificial</button>
+          <button type="button" data-cat="Programación" class="cat-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors">Programación</button>
+          <button type="button" data-cat="Análisis de Datos" class="cat-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors">Análisis de Datos</button>
+          <button type="button" data-cat="Ciberseguridad" class="cat-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors">Ciberseguridad</button>
+          <button type="button" data-cat="Noticias" class="cat-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors">Noticias</button>
+        </div>
+
+        <!-- Articles Grid -->
+        <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically -->
+        </div>
+        <p id="articles-empty" class="hidden text-center py-12 text-sm text-slate-500">
+          No hay artículos que coincidan con tu búsqueda en esta edición.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="py-14 sm:py-20 bg-navy-900 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5">
+            <span class="text-xs font-semibold uppercase tracking-widest text-celeste-400">Contacto y comunidad</span>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+              Proponé un tema para la próxima edición
+            </h2>
+            <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+              ¿Querés sugerir una noticia, una colaboración o una consulta técnica sobre alguna de las 6 categorías? Escribinos desde acá o seguinos en Instagram.
+            </p>
+
+            <div class="mt-7 space-y-3">
+              <div class="flex items-center justify-between gap-3 p-4 rounded-xl bg-white/5 border border-white/10">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-lg bg-celeste-500/20 text-celeste-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-xs text-slate-400">Correo editorial</p>
+                    <p class="text-sm font-medium text-white truncate">hola@nodotecnologicoargentina.com.ar</p>
+                  </div>
+                </div>
+                <button id="copy-email-btn" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors shrink-0">
+                  Copiar
+                </button>
+              </div>
+
+              <a href="https://www.instagram.com/nodotech.ar/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-lg bg-pink-500/20 text-pink-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-xs text-slate-400">Instagram oficial</p>
+                    <p class="text-sm font-medium text-white truncate">@nodotech.ar</p>
+                  </div>
+                </div>
+                <i data-lucide="external-link" class="w-4 h-4 text-slate-400 shrink-0"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="contact-form" class="bg-white text-slate-900 rounded-2xl p-6 sm:p-8 shadow-xl space-y-4" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contact-name" class="block text-xs font-semibold text-slate-700 mb-1">Nombre</label>
+                  <input id="contact-name" type="text" required placeholder="Tu nombre" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-celeste-500" />
+                </div>
+                <div>
+                  <label for="contact-email" class="block text-xs font-semibold text-slate-700 mb-1">Email</label>
+                  <input id="contact-email" type="email" required placeholder="nombre@ejemplo.com.ar" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-celeste-500" />
+                </div>
+              </div>
+              <div>
+                <label for="contact-topic" class="block text-xs font-semibold text-slate-700 mb-1">Categoría</label>
+                <select id="contact-topic" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-celeste-500">
+                  <option value="Educación Tecnológica">Educación Tecnológica</option>
+                  <option value="Inteligencia Artificial">Inteligencia Artificial</option>
+                  <option value="Programación">Programación</option>
+                  <option value="Análisis de Datos">Análisis de Datos</option>
+                  <option value="Ciberseguridad">Ciberseguridad</option>
+                  <option value="Noticias">Noticias</option>
+                </select>
+              </div>
+              <div>
+                <label for="contact-message" class="block text-xs font-semibold text-slate-700 mb-1">Mensaje o propuesta de nota</label>
+                <textarea id="contact-message" rows="3" required placeholder="Contanos qué tema te gustaría ver en la próxima edición..." class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-celeste-500 resize-none"></textarea>
+              </div>
+              <p id="contact-error" class="hidden text-xs font-medium text-rose-600"></p>
+              <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-celeste-600 hover:bg-celeste-500 text-white text-sm font-semibold transition-colors">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Enviar propuesta</span>
+              </button>
+              <p class="text-[11px] text-slate-500">
+                Respondemos consultas editoriales y propuestas a través de nuestro correo o en @nodotech.ar.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 text-slate-400 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <span class="text-slate-300 font-medium">© 2026 Nodo Tecnológico Argentina · nodotecnologicoargentina.com.ar</span>
+      <div class="flex items-center gap-5">
+        <a href="#portada" class="hover:text-white transition-colors">Portada</a>
+        <a href="#secciones" class="hover:text-white transition-colors">Secciones</a>
+        <a href="https://www.instagram.com/nodotech.ar/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Instagram</a>
+        <a href="#contacto" class="hover:text-white transition-colors">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full Article Reader Modal -->
+  <div id="reader-overlay" class="hidden fixed inset-0 z-50 bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl fade-in">
+      <div class="relative h-48 sm:h-60 bg-slate-100">
+        <img id="reader-image" src="" alt="" class="w-full h-full object-cover" />
+        <button id="reader-close-btn" type="button" class="absolute top-3 right-3 p-2 rounded-full bg-navy-950/75 hover:bg-navy-950 text-white transition-colors" aria-label="Cerrar artículo">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <span id="reader-cat" class="absolute bottom-3 left-4 px-3 py-1 rounded-full bg-celeste-600 text-white text-[11px] font-semibold uppercase tracking-wider shadow"></span>
+      </div>
+      <div class="p-6 sm:p-8">
+        <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-3">
+          <span id="reader-date"></span>
+          <span>·</span>
+          <span id="reader-readtime"></span>
+          <span>·</span>
+          <span id="reader-author"></span>
+        </div>
+        <h3 id="reader-title" class="text-xl sm:text-2xl font-extrabold text-navy-900 leading-tight"></h3>
+        <p id="reader-bajada" class="mt-3 text-sm sm:text-base text-slate-600 font-medium leading-relaxed"></p>
+
+        <div id="reader-keypoints-box" class="mt-5 p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <p class="text-xs font-bold uppercase tracking-wider text-celeste-700 mb-2">Puntos clave</p>
+          <ul id="reader-keypoints" class="space-y-1.5 text-sm text-slate-700 list-disc list-inside"></ul>
+        </div>
+
+        <div id="reader-body" class="mt-6 space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed"></div>
+
+        <div id="reader-source-wrap" class="hidden mt-5 pt-4 border-t border-slate-200">
+          <a id="reader-source-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-celeste-600 hover:underline">
+            <span>Ver fuente original</span>
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <div class="mt-8 pt-5 border-t border-slate-200 flex items-center justify-between gap-3">
+          <button id="reader-prev-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Anterior</span>
+          </button>
+          <button id="reader-copy-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-celeste-700 bg-celeste-500/10 hover:bg-celeste-500/20 transition-colors">
+            <i data-lucide="share-2" class="w-4 h-4"></i>
+            <span>Copiar título</span>
+          </button>
+          <button id="reader-next-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-white bg-navy-900 hover:bg-navy-800 transition-colors">
+            <span>Siguiente</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <script>
+    const CATEGORY_STYLES = {
+      'Educación Tecnológica': { badge: 'bg-sky-100 text-sky-800', icon: 'graduation-cap' },
+      'Inteligencia Artificial': { badge: 'bg-indigo-100 text-indigo-800', icon: 'sparkles' },
+      'Programación': { badge: 'bg-emerald-100 text-emerald-800', icon: 'code-2' },
+      'Análisis de Datos': { badge: 'bg-amber-100 text-amber-800', icon: 'bar-chart-3' },
+      'Ciberseguridad': { badge: 'bg-rose-100 text-rose-800', icon: 'shield-check' },
+      'Noticias': { badge: 'bg-slate-200 text-slate-800', icon: 'newspaper' },
+    };
+
+    const IMG_MAP = {
+      hero: './assets/hero.jpg',
+      software: './assets/lab-software.jpg',
+      robotica: './assets/lab-robotica.jpg',
+    };
+
+    const DEFAULT_EDITION = {
+      edicion: 1,
+      titulo_edicion: 'Edición Semanal #01 · Ciencia y Tecnología',
+      fecha: '2026-12-27',
+      editor: '@jonasgarciaredondo',
+      instagram: 'https://www.instagram.com/nodotech.ar/',
+      dominio: 'nodotecnologicoargentina.com.ar',
+      articulos: [
+        {
+          id: 'ed-ia-01',
+          categoria: 'Inteligencia Artificial',
+          destacado: true,
+          titulo: 'IA aplicada en el día a día: cómo pasar del entusiasmo a los procesos reales',
+          bajada: 'Una hoja de ruta práctica para incorporar asistentes y automatizaciones con criterio, midiendo ahorro de tiempo y calidad en equipos y proyectos personales.',
+          fecha: '27 dic 2026',
+          lectura: '4 min',
+          autor: 'Redacción Nodo · @nodotech.ar',
+          imagen: IMG_MAP.hero,
+          puntos_clave: [
+            'Empezá por tareas repetitivas de bajo riesgo antes de automatizar decisiones críticas.',
+            'Documentá tus prompts y plantillas como si fueran procedimientos internos.',
+            'Revisá siempre los resultados: la IA acelera el borrador, el criterio humano define la entrega.'
+          ],
+          contenido: [
+            'La conversación sobre inteligencia artificial suele oscilar entre titulares grandilocuentes y desconfianza. Sin embargo, para quienes estudian, emprenden o trabajan en tecnología en Argentina, el valor real aparece en los flujos cotidianos: resumir documentación técnica, estructurar datos desordenados, prototipar código o preparar clases.',
+            'El primer paso consiste en mapear qué tareas consumen más tiempo operativo semanalmente y admiten una revisión rápida. Ejemplos concretos incluyen clasificar consultas, transformar notas en checklists, generar pruebas unitarias base o comparar alternativas técnicas.',
+            'El segundo paso es construir un ciclo de verificación. Definir criterios claros de calidad —exactitud de fuentes, privacidad de los datos que se comparten y tono adecuado— evita errores costosos y convierte a la herramienta en un copiloto confiable.'
+          ]
+        },
+        {
+          id: 'ed-edu-01',
+          categoria: 'Educación Tecnológica',
+          destacado: false,
+          titulo: 'Alfabetización digital activa: aprender tecnología creando proyectos propios',
+          bajada: 'Por qué combinar fundamentos teóricos con pequeños prototipos reales mejora la retención y motiva a estudiantes y docentes.',
+          fecha: '27 dic 2026',
+          lectura: '3 min',
+          autor: 'Redacción Nodo · @nodotech.ar',
+          imagen: IMG_MAP.software,
+          puntos_clave: [
+            'Un proyecto pequeño terminado vale más que diez tutoriales sin finalizar.',
+            'Documentar lo aprendido en público consolida el conocimiento técnico.',
+            'Las comunidades locales aceleran la resolución de bloqueos.'
+          ],
+          contenido: [
+            'Aprender tecnología no se limita a consumir videos o memorizar definiciones. Cuando una persona construye una solución concreta —una página simple, una planilla automatizada o una guía interactiva— aparecen preguntas reales que obligan a comprender cómo funciona cada pieza.',
+            'Para quienes recién empiezan, la estrategia más efectiva es elegir un alcance pequeño que pueda completarse en una semana. Al cerrar el ciclo, se puede iterar agregando una mejora a la vez.',
+            'Desde Nodo Tecnológico Argentina impulsamos este enfoque práctico en todas nuestras publicaciones, buscando que cada concepto complejo se traduzca en pasos claros y aplicables.'
+          ]
+        },
+        {
+          id: 'ed-prog-01',
+          categoria: 'Programación',
+          destacado: false,
+          titulo: 'Separar diseño y datos: la base de un sitio web profesional y fácil de mantener',
+          bajada: 'Cómo usar archivos JSON estructurados permite actualizar contenidos semanalmente sin volver a escribir HTML ni romper el diseño.',
+          fecha: '27 dic 2026',
+          lectura: '4 min',
+          autor: 'Redacción Nodo · @nodotech.ar',
+          imagen: IMG_MAP.software,
+          puntos_clave: [
+            'Un archivo JSON limpio actúa como base de datos liviana para sitios estáticos.',
+            'Combinarlo con GitHub Actions automatiza las actualizaciones periódicas.',
+            'El historial de commits funciona como respaldo gratuito de cada edición.'
+          ],
+          contenido: [
+            'Uno de los errores más frecuentes al armar un primer sitio web es incrustar todos los textos y noticias directamente dentro del archivo HTML. A medida que el proyecto crece, actualizar una sola nota obliga a buscar entre cientos de líneas de código.',
+            'Al separar el contenido en un archivo data/edicion.json, la interfaz solo se encarga de leer la estructura y renderizar tarjetas, filtros y lectores de artículos de manera automática.',
+            'Este mismo portal está construido con esa arquitectura: cuando se actualiza el JSON de la edición semanal, toda la portada y las secciones se renuevan al instante.'
+          ]
+        },
+        {
+          id: 'ed-datos-01',
+          categoria: 'Análisis de Datos',
+          destacado: false,
+          titulo: 'De la planilla al indicador útil: tres preguntas antes de armar un tablero',
+          bajada: 'Visualizar menos métricas, pero mejor elegidas, marca la diferencia entre un gráfico decorativo y una herramienta de decisión.',
+          fecha: '27 dic 2026',
+          lectura: '3 min',
+          autor: 'Redacción Nodo · @nodotech.ar',
+          imagen: IMG_MAP.software,
+          puntos_clave: [
+            'Definí qué decisión concreta vas a tomar con cada indicador.',
+            'Validá la calidad y el origen de los datos antes de graficar.',
+            'Priorizá tendencias en el tiempo por encima de números aislados.'
+          ],
+          contenido: [
+            'Muchas veces se confunde analizar datos con llenar una pantalla de gráficos coloridos. Un buen análisis empieza mucho antes de abrir Python, SQL o una herramienta de visualización: empieza con una pregunta precisa.',
+            'Antes de construir un reporte, conviene responder tres preguntas clave: qué problema buscamos entender, con qué frecuencia se actualiza la fuente y qué acción cambiaría si el número sube o baja.',
+            'Cuando cada métrica responde a un objetivo concreto, los equipos leen el tablero en segundos y toman mejores decisiones sin sobrecarga de información.'
+          ]
+        },
+        {
+          id: 'ed-ciber-01',
+          categoria: 'Ciberseguridad',
+          destacado: false,
+          titulo: 'Checklist esencial de seguridad digital para cuentas personales y proyectos web',
+          bajada: 'Medidas simples de alto impacto para proteger tus redes, tu dominio y tus repositorios frente a phishing y accesos no autorizados.',
+          fecha: '27 dic 2026',
+          lectura: '4 min',
+          autor: 'Redacción Nodo · @nodotech.ar',
+          imagen: IMG_MAP.robotica,
+          puntos_clave: [
+            'Activá autenticación en dos pasos (2FA) con app autenticadora en correo, Instagram y GitHub.',
+            'Usá contraseñas únicas por servicio mediante un gestor de claves.',
+            'Nunca subas tokens ni claves privadas directamente al código público.'
+          ],
+          contenido: [
+            'La mayoría de los incidentes de seguridad no nacen de ataques sofisticados, sino de contraseñas reutilizadas, enlaces engañosos de phishing o claves expuestas por descuido en un repositorio.',
+            'Si vas a gestionar un dominio propio y automatizaciones en GitHub, el correo principal y la cuenta del repositorio deben contar con doble factor de autenticación y códigos de recuperación guardados fuera de línea.',
+            'Al configurar scripts automáticos, todas las credenciales deben almacenarse exclusivamente en GitHub Secrets y nunca escribirse en archivos de código.'
+          ]
+        },
+        {
+          id: 'ed-not-01',
+          categoria: 'Noticias',
+          destacado: false,
+          titulo: 'Nodo Tecnológico Argentina migra a su nuevo diario digital semanal',
+          bajada: 'El proyecto deja atrás el formato de blog tradicional para ofrecer una plataforma propia, rápida y preparada para actualizaciones semanales.',
+          fecha: '27 dic 2026',
+          lectura: '2 min',
+          autor: 'Redacción Nodo · @nodotech.ar',
+          imagen: IMG_MAP.robotica,
+          puntos_clave: [
+            'Reemplaza el antiguo blog por una plataforma web moderna en nodotecnologicoargentina.com.ar.',
+            'Organizada en las 6 categorías oficiales de @nodotech.ar.',
+            'Lista para recibir ediciones semanales automáticas mediante GitHub Actions.'
+          ],
+          contenido: [
+            'Con el objetivo de brindar una mejor experiencia de lectura y centralizar todo el contenido de ciencia y tecnología, Nodo Tecnológico Argentina inicia esta nueva etapa con formato de diario digital.',
+            'Cada edición semanal reunirá artículos, recursos prácticos y novedades en Educación Tecnológica, Inteligencia Artificial, Programación, Análisis de Datos, Ciberseguridad y Noticias.',
+            'Además, el sitio está conectado directamente con la comunidad en Instagram (@nodotech.ar) para seguir el día a día y proponer nuevos temas.'
+          ]
+        }
+      ]
+    };
+
+    let currentEdition = DEFAULT_EDITION;
+    let activeCategory = 'Todas';
+    let currentReaderIndex = 0;
+
+    function resolveImage(path) {
+      if (!path) return IMG_MAP.hero;
+      if (path.startsWith('data:') || path.startsWith('http')) return path;
+      if (path.includes('hero')) return IMG_MAP.hero;
+      if (path.includes('robotica')) return IMG_MAP.robotica;
+      if (path.includes('software')) return IMG_MAP.software;
+      return path;
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'success'
+        ? 'bg-navy-900 text-white border-celeste-500/40'
+        : 'bg-rose-900 text-white border-rose-400/40';
+      el.className = `pointer-events-auto toast-enter flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-xl text-sm font-medium ${colors}`;
+      el.innerHTML = `<i data-lucide="${type === 'success' ? 'check-circle-2' : 'alert-circle'}" class="w-4 h-4 text-celeste-400 shrink-0"></i><span>${message}</span>`;
+      container.appendChild(el);
+      if (window.lucide) lucide.createIcons({ nodes: [el] });
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3400);
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } finally { ta.remove(); }
+    }
+
+    function renderMeta() {
+      const num = String(currentEdition.edicion || 1).padStart(2, '0');
+      document.getElementById('edition-badge').textContent = `Edición Semanal #${num}`;
+      document.getElementById('edition-date').textContent = currentEdition.fecha || '';
+    }
+
+    function renderFeatured() {
+      const container = document.getElementById('featured-story');
+      const arts = currentEdition.articulos || [];
+      if (arts.length === 0) {
+        container.innerHTML = '<p class="text-slate-500 text-sm">No hay artículos en esta edición.</p>';
+        return;
+      }
+      const leadIdx = Math.max(0, arts.findIndex((a) => a.destacado));
+      const lead = arts[leadIdx];
+      const style = CATEGORY_STYLES[lead.categoria] || { badge: 'bg-slate-200 text-slate-800', icon: 'newspaper' };
+
+      container.innerHTML = `
+        <div class="lg:col-span-7 overflow-hidden rounded-2xl bg-slate-100 shadow-sm border border-slate-200">
+          <img src="${resolveImage(lead.imagen)}" alt="${lead.titulo}" class="w-full h-64 sm:h-80 lg:h-[380px] object-cover" />
+        </div>
+        <div class="lg:col-span-5 flex flex-col justify-center">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${style.badge}">${lead.categoria}</span>
+            <span class="text-xs font-medium text-slate-500">Nota destacada · ${lead.lectura || '3 min'}</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold text-navy-900 tracking-tight leading-[1.15]">${lead.titulo}</h1>
+          <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">${lead.bajada}</p>
+          <div class="mt-5 flex items-center gap-2 text-xs text-slate-500">
+            <i data-lucide="calendar" class="w-3.5 h-3.5 text-celeste-600"></i>
+            <span>${lead.fecha || currentEdition.fecha}</span>
+            <span>·</span>
+            <span>${lead.autor || 'Redacción Nodo'}</span>
+          </div>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <button type="button" data-read-idx="${leadIdx}" class="open-reader-btn inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-celeste-600 hover:bg-celeste-500 text-white text-sm font-semibold transition-colors shadow-sm">
+              <span>Leer nota completa</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+            <a href="#secciones" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 text-sm font-semibold transition-colors">
+              <span>Ver las 6 secciones</span>
+            </a>
+          </div>
+        </div>
+      `;
+
+      container.querySelectorAll('.open-reader-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openReader(Number(btn.getAttribute('data-read-idx'))));
+      });
+      if (window.lucide) lucide.createIcons({ nodes: [container] });
+    }
+
+    function renderArticles() {
+      const grid = document.getElementById('articles-grid');
+      const empty = document.getElementById('articles-empty');
+      const query = document.getElementById('article-search').value.trim().toLowerCase();
+      const arts = currentEdition.articulos || [];
+
+      const filtered = arts
+        .map((art, idx) => ({ art, idx }))
+        .filter(({ art }) => {
+          const matchCat = activeCategory === 'Todas' || art.categoria === activeCategory;
+          const matchQuery = !query
+            || (art.titulo || '').toLowerCase().includes(query)
+            || (art.bajada || '').toLowerCase().includes(query)
+            || (art.categoria || '').toLowerCase().includes(query);
+          return matchCat && matchQuery;
+        });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(({ art, idx }) => {
+        const style = CATEGORY_STYLES[art.categoria] || { badge: 'bg-slate-200 text-slate-800', icon: 'newspaper' };
+        return `
+          <article class="fade-in group bg-white rounded-2xl border border-slate-200 overflow-hidden hover:border-celeste-400 hover:shadow-md transition-all flex flex-col">
+            <div class="relative h-44 bg-slate-100 overflow-hidden">
+              <img src="${resolveImage(art.imagen)}" alt="${art.titulo}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />
+              <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-sm ${style.badge}">
+                <i data-lucide="${style.icon}" class="w-3 h-3"></i>
+                <span>${art.categoria}</span>
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="text-[11px] font-medium text-slate-500 mb-2">
+                ${art.fecha || currentEdition.fecha} · ${art.lectura || '3 min'} de lectura
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-navy-900 leading-snug group-hover:text-celeste-700 transition-colors">${art.titulo}</h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed flex-1">${art.bajada}</p>
+              <button type="button" data-read-idx="${idx}" class="open-reader-btn mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-celeste-600 hover:text-celeste-700">
+                <span>Leer artículo</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.open-reader-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openReader(Number(btn.getAttribute('data-read-idx'))));
+      });
+      if (window.lucide) lucide.createIcons({ nodes: [grid] });
+    }
+
+    function openReader(idx) {
+      const arts = currentEdition.articulos || [];
+      if (!arts[idx]) return;
+      currentReaderIndex = idx;
+      const art = arts[idx];
+
+      document.getElementById('reader-image').src = resolveImage(art.imagen);
+      document.getElementById('reader-image').alt = art.titulo;
+      document.getElementById('reader-cat').textContent = art.categoria;
+      document.getElementById('reader-date').textContent = art.fecha || currentEdition.fecha;
+      document.getElementById('reader-readtime').textContent = `${art.lectura || '3 min'} de lectura`;
+      document.getElementById('reader-author').textContent = art.autor || 'Redacción Nodo';
+      document.getElementById('reader-title').textContent = art.titulo;
+      document.getElementById('reader-bajada').textContent = art.bajada;
+
+      const kpBox = document.getElementById('reader-keypoints-box');
+      const kpList = document.getElementById('reader-keypoints');
+      if (Array.isArray(art.puntos_clave) && art.puntos_clave.length > 0) {
+        kpBox.classList.remove('hidden');
+        kpList.innerHTML = art.puntos_clave.map((p) => `<li>${p}</li>`).join('');
+      } else {
+        kpBox.classList.add('hidden');
+      }
+
+      const bodyEl = document.getElementById('reader-body');
+      const paragraphs = Array.isArray(art.contenido) ? art.contenido : [String(art.contenido || '')];
+      bodyEl.innerHTML = paragraphs.map((p) => `<p>${p}</p>`).join('');
+
+      const sourceWrap = document.getElementById('reader-source-wrap');
+      const sourceLink = document.getElementById('reader-source-link');
+      if (art.fuente_url && /^https?:\/\//i.test(art.fuente_url)) {
+        sourceWrap.classList.remove('hidden');
+        sourceLink.href = art.fuente_url;
+      } else {
+        sourceWrap.classList.add('hidden');
+      }
+
+      document.getElementById('reader-overlay').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      if (window.lucide) lucide.createIcons({ nodes: [document.getElementById('reader-overlay')] });
+    }
+
+    function closeReader() {
+      document.getElementById('reader-overlay').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function renderAll() {
+      renderMeta();
+      renderFeatured();
+      renderArticles();
+    }
+
+    // Load external ./data/edicion.json when hosted over HTTP/HTTPS
+    async function tryLoadExternalEdition() {
+      if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+      try {
+        const res = await fetch('./data/edicion.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const json = await res.json();
+        if (json && Array.isArray(json.articulos) && json.articulos.length > 0) {
+          currentEdition = json;
+          renderAll();
+        }
+      } catch (e) {
+        // Silently keep embedded edition
+      }
+    }
+
+    // Event bindings
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      const menu = document.getElementById('mobile-menu');
+      const hidden = menu.classList.toggle('hidden');
+      document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', String(!hidden));
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.add('hidden');
+        document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.querySelectorAll('.cat-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.getAttribute('data-cat');
+        document.querySelectorAll('.cat-tab-btn').forEach((b) => {
+          const active = b.getAttribute('data-cat') === activeCategory;
+          b.className = active
+            ? 'cat-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy-900 text-white transition-colors'
+            : 'cat-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors';
+        });
+        renderArticles();
+      });
+    });
+
+    document.getElementById('article-search').addEventListener('input', renderArticles);
+
+    document.getElementById('reader-close-btn').addEventListener('click', closeReader);
+    document.getElementById('reader-overlay').addEventListener('click', (e) => {
+      if (e.target.id === 'reader-overlay') closeReader();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeReader();
+    });
+    document.getElementById('reader-prev-btn').addEventListener('click', () => {
+      const len = (currentEdition.articulos || []).length;
+      if (len > 0) openReader((currentReaderIndex - 1 + len) % len);
+    });
+    document.getElementById('reader-next-btn').addEventListener('click', () => {
+      const len = (currentEdition.articulos || []).length;
+      if (len > 0) openReader((currentReaderIndex + 1) % len);
+    });
+    document.getElementById('reader-copy-btn').addEventListener('click', () => {
+      const art = (currentEdition.articulos || [])[currentReaderIndex];
+      if (!art) return;
+      const text = `${art.titulo} — Nodo Tecnológico Argentina (@nodotech.ar)`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast('Título copiado para compartir.'),
+          () => { copyTextFallback(text); showToast('Título copiado para compartir.'); }
+        );
+      } else {
+        copyTextFallback(text);
+        showToast('Título copiado para compartir.');
+      }
+    });
+
+
+    document.getElementById('copy-email-btn').addEventListener('click', () => {
+      const email = 'hola@nodotecnologicoargentina.com.ar';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(
+          () => showToast('Correo copiado al portapapeles.'),
+          () => { copyTextFallback(email); showToast('Correo copiado al portapapeles.'); }
+        );
+      } else {
+        copyTextFallback(email);
+        showToast('Correo copiado al portapapeles.');
+      }
+    });
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const message = document.getElementById('contact-message').value.trim();
+      const err = document.getElementById('contact-error');
+      if (!name || !email || !email.includes('@') || message.length < 10) {
+        err.textContent = 'Completá tu nombre, un correo válido y un mensaje de al menos 10 caracteres.';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      e.target.reset();
+      showToast(`Gracias, ${name}. Recibimos tu propuesta.`);
+    });
+
+    // Init
+    renderAll();
+    tryLoadExternalEdition();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
