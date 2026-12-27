@@ -1,0 +1,40 @@
+name: Actualizar Edición Semanal
+
+on:
+  schedule:
+    - cron: '0 12 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  actualizar-diario:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generar nueva edición semanal
+        run: python3 scripts/actualizar_edicion.py
+
+      - name: Validar JSON resultante
+        run: python3 -m json.tool data/edicion.json > /dev/null
+
+      - name: Crear Pull Request para revisión editorial
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: edicion-semanal
+          commit-message: "chore: nueva edición semanal de Nodo Tecnológico Argentina"
+          title: "Nueva edición semanal · Nodo Tecnológico Argentina"
+          body: |
+            Se generó una actualización automática de `data/edicion.json`.
+
+            Revisá los títulos y bajadas antes de hacer **Merge** para publicar los cambios en `nodotecnologicoargentina.com.ar`.
