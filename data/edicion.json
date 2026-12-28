@@ -1,7 +1,7 @@
 {
-  "edicion": 1,
-  "titulo_edicion": "Edición Semanal #01 · Ciencia y Tecnología",
-  "fecha": "2026-12-27",
+  "edicion": 2,
+  "titulo_edicion": "Edición Semanal #02 · Ciencia y Tecnología",
+  "fecha": "2026-12-28",
   "editor": "@jonasgarciaredondo",
   "instagram": "https://www.instagram.com/nodotech.ar/",
   "dominio": "nodotecnologicoargentina.com.ar",
@@ -112,25 +112,24 @@
       ]
     },
     {
-      "id": "ed-not-01",
+      "id": "not-20261228",
       "categoria": "Noticias",
       "destacado": false,
-      "titulo": "Nodo Tecnológico Argentina migra a su nuevo diario digital semanal",
-      "bajada": "El proyecto deja atrás el formato de blog tradicional para ofrecer una plataforma propia, rápida y preparada para actualizaciones semanales.",
-      "fecha": "27 dic 2026",
+      "titulo": "‘Harry Potter y la Piedra Filosofal’ (★★★★☆): la serie de HBO recupera la magia a la altura de su legado",
+      "bajada": "La serie más esperada del año por fin se ha estrenado. Harry Potter y la Piedra Filosofal ya está en HBO Max con sus dos primeros episodios para celebrar la Navidad. El título se anunció hace tres años y, durante todo este tiempo, se ha convertido en el...",
+      "fecha": "28 dic 2026",
       "lectura": "2 min",
       "autor": "Redacción Nodo · @nodotech.ar",
       "imagen": "./assets/lab-robotica.jpg",
       "puntos_clave": [
-        "Reemplaza el antiguo blog por una plataforma web moderna en nodotecnologicoargentina.com.ar.",
-        "Organizada en las 6 categorías oficiales de @nodotech.ar.",
-        "Lista para recibir ediciones semanales automáticas mediante GitHub Actions."
+        "Seleccionada automáticamente para la Edición #02.",
+        "Revisá el enfoque y agregá tu comentario editorial antes de publicar."
       ],
       "contenido": [
-        "Con el objetivo de brindar una mejor experiencia de lectura y centralizar todo el contenido de ciencia y tecnología, Nodo Tecnológico Argentina inicia esta nueva etapa con formato de diario digital.",
-        "Cada edición semanal reunirá artículos, recursos prácticos y novedades en Educación Tecnológica, Inteligencia Artificial, Programación, Análisis de Datos, Ciberseguridad y Noticias.",
-        "Además, el sitio está conectado directamente con la comunidad en Instagram (@nodotech.ar) para seguir el día a día y proponer nuevos temas."
-      ]
+        "La serie más esperada del año por fin se ha estrenado. Harry Potter y la Piedra Filosofal ya está en HBO Max con sus dos primeros episodios para celebrar la Navidad. El título se anunció hace tres años y, durante todo este tiempo, se ha convertido en el...",
+        "Fuente original: https://hipertextual.com/cine-television/serie-harry-potter-y-la-piedra-filosofal-critica/"
+      ],
+      "fuente_url": "https://hipertextual.com/cine-television/serie-harry-potter-y-la-piedra-filosofal-critica/"
     }
   ]
 }
